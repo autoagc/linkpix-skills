@@ -1,0 +1,8 @@
+{
+  "ownerId": "iqinghu.com",
+  "slug": "qinghu-hot-search",
+  "displayName": "全网热榜 | 青虎AI",
+  "version": "0.1.0",
+  "desc": "一次拉取百度热榜、微博热搜、抖音热搜、小红书热搜、B 站热搜的实时榜单，用于追热点、找选题和跨平台对比热度",
+  "publishedAt": 1795968000000
+}

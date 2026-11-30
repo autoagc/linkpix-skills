@@ -95,6 +95,8 @@ metadata: {"openclaw":{"emoji":"🏭"}}
 | `1688goods_detail_global` | 商品详情查询 | 标题、价格、销量、店铺信息等多维数据 |
 
 > `1688goods_image_search_global` 的 `image_url` 收**公网图片链接**（支持多张）；用户给的是本地图片时，先让它上传到可公开访问的地址，或从平台商品链接里取主图。
+> `1688goods_detail_global` 的 `offer_id` 是 1688 商品 ID：用户给的是 1688 商品链接时，从链接里取那串数字。
+> `1688goods_keyword_search_global` 除必填的 `keyword` 外，常用筛选：`sort_type`（`复购率排序` / `价格降序` / `价格升序` / `月销量升序` / `月销量降序`）、`start_price` / `end_price`、`start_sales` / `end_sales`、`pickup_rate_48h`（`<95%` / `>=95%` / `>=99%`）、`comp_exp_score`（`5星` / `4.5星-5.0星` / `4星-4.5星` / `4星以下`）、`search_num`（返回条数）。取值以 `tools/list` 返回的 `inputSchema` 为准。
 > 三个工具的描述里都带「免费」字样，**实际照样扣积分**——不要因为描述写着免费就跳过确认，照常先经用户同意再调用。
 
 ## 工作流程
