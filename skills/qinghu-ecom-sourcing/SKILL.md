@@ -184,5 +184,6 @@ metadata: {"openclaw":{"emoji":"🛒"}}
 
 - **亚马逊-爆款趋势挖掘师 / 关键词选品专家 / ASIN解析专家 / 细分市场评估师**：Amazon 的深度选品与分析
 - **Ozon / Shopee / TikTok 各专项技能**：对应平台的蓝海、竞店、榜单、达人分析
+- **各平台数据查询技能**：只需要查某一项数据（某个商品 / 店铺 / 品牌 / 达人 / 关键词 / 榜单）、不需要完整分析时，转交对应平台的数据技能，里面有该平台全部工具的入参与取数链路——「亚马逊-数据查询 | 青虎AI」（`qinghu-amazon-data`）、「TikTok-数据查询 | 青虎AI」（`qinghu-tiktok-data`）、「Shopee-类目与热搜词数据 | 青虎AI」（`qinghu-shopee-market-data`）、「Shopee-品牌数据 | 青虎AI」（`qinghu-shopee-brand-data`）、「Shopee-商品与店铺数据 | 青虎AI」（`qinghu-shopee-product-data`）、「Ozon-类目与关键词数据 | 青虎AI」（`qinghu-ozon-market-data`）、「Ozon-商品店铺与品牌数据 | 青虎AI」（`qinghu-ozon-product-data`）、「抖音-数据查询 | 青虎AI」（`qinghu-douyin-data`）、「小红书-数据查询 | 青虎AI」（`qinghu-rednote-data`）、「B站-数据查询 | 青虎AI」（`qinghu-bilibili-data`）、「视频号-数据查询 | 青虎AI」（`qinghu-shipinhao-data`）、「全网热榜 | 青虎AI」（`qinghu-hot-search`）
 - **抖音-极速上货助手**：1688 采集 + 抖店一键铺货
 - **LinkPix 系列技能**：主图、详情图、短视频等素材生成

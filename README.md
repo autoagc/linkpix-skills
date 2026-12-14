@@ -1,11 +1,11 @@
 # LinkPix Agent Skills
 
-电商 AI 素材生成与选品分析技能集 —— 由[青虎 AI](https://www.iqinghu.com) 出品，共 **324 个技能**。
+电商 AI 素材生成与选品分析技能集 —— 由[青虎 AI](https://www.iqinghu.com) 出品，共 **336 个技能**。
 
 覆盖商品主图 / 详情图 / 广告素材 / 带货短视频 / 爆款复刻 / 视频翻译 / POD 印花，
 以及 TikTok、Shopee、Ozon、Amazon、1688、抖音、小红书、B站、视频号等平台的选品、达人与社媒数据查询。
 
-> **English** — 324 Agent Skills for e-commerce content generation and product research
+> **English** — 336 Agent Skills for e-commerce content generation and product research
 > by LinkPix (青虎AI): product images, sales videos, viral video cloning, POD patterns,
 > and cross-border market analysis for TikTok, Shopee, Ozon, Amazon and 1688.
 > Install with `npx skills add autoagc/linkpix-skills`.
@@ -37,13 +37,13 @@ npx skills add autoagc/linkpix-skills --list
 
 ## 前置依赖
 
-按技能正文实际调用的工具统计（有 4 个技能同时需要两种，故合计大于 324）：
+按技能正文实际调用的工具统计（有 4 个技能同时需要两种，故合计大于 336）：
 
 | 依赖 | 技能数 | 准备方式 |
 |---|---|---|
 | `qhkit` CLI | 152 | `npm i -g @iqinghu/qhkit`，并配置青虎账号凭据 |
 | 青虎 MCP | 29 | 在客户端接入青虎 MCP Server |
-| `qhkit mcp`（青虎数据工具） | 139 | 同 `qhkit` CLI（需 0.14.0+），无需另配 MCP Server |
+| `qhkit mcp`（青虎数据工具） | 151 | 同 `qhkit` CLI（需 0.14.0+），无需另配 MCP Server |
 | ImageMagick / ffmpeg | 8 | 本地安装，纯本地处理不联网 |
 
 每个技能的依赖在下方清单的「依赖」列逐条标注。
@@ -59,7 +59,8 @@ npx skills add autoagc/linkpix-skills --list
 - **平台专项素材** —— 淘宝天猫、抖音小店、拼多多、京东、1688、Amazon、Shopee、TikTok Shop、Lazada、Temu、Ozon、Wildberries、SHEIN 的商品图，以及抖音 / 小红书 / 视频号 / TikTok / YouTube 爆款视频
 - **选品分析** —— TikTok / Shopee / Ozon / Amazon / 1688 / 抖音的类目蓝海、爆款跟卖、关键词、竞店截流、达人建联
 - **社媒运营与工具专家** —— 抖音 / 小红书 / B站 / 视频号 / TikTok 的账号诊断与爆款拆解、AI 生成内容检测、蜂鸟跨境云号管理
-- **数据工具单项技能** —— 每个青虎数据工具一个技能：榜单、商品 / 店铺 / 品牌 / 达人详情、关键词挖掘与反查、类目价格分布、趋势快照、评论采集、热搜榜、AI 生成内容检测等
+- **平台数据查询技能** —— 按平台把青虎数据工具收进一个技能（Shopee、Ozon 按维度再拆）：榜单、商品 / 店铺 / 品牌 / 达人详情、关键词挖掘与反查、类目价格分布、趋势快照、评论采集、热搜榜、AI 生成内容检测等
+- **数据工具单项技能** —— 每个青虎数据工具一个技能：只查某一项数据时可直接用
 
 ## 技能清单
 
@@ -236,7 +237,30 @@ npx skills add autoagc/linkpix-skills --list
 </details>
 
 <details>
-<summary><b>青虎AI 数据工具（139 个，一个数据工具一个技能）</b></summary>
+<summary><b>青虎AI 数据工具（15 个，按平台合并，每个技能收齐该平台全部数据工具）</b></summary>
+
+| 技能 | 名称 | 依赖 | 说明 |
+|---|---|---|---|
+| `qinghu-amazon-data` | 亚马逊-数据查询 &#124; 青虎AI | `qhkit mcp` | 一站查询亚马逊 ASIN 详情与历史趋势、评论、类目节点、类目市场与价格分布、卖家所属地、热卖产品与同行竞品、关键词挖掘与搜索趋势、ASIN 流量词与出单词反查，以及 Google Trends 关键词热度。 |
+| `qinghu-tiktok-data` | TikTok-数据查询 &#124; 青虎AI | `qhkit mcp` | 一站查询 TikTok Shop 的站内搜索、商品与视频榜单、商品详情与评论、商品带货达人 / 视频 / 直播、达人筛选与详情、达人带货商品与视频、店铺商品与带货达人、视频详情与评论。 |
+| `qinghu-shopee-market-data` | Shopee-类目与热搜词数据 &#124; 青虎AI | `qhkit mcp` | 查询 Shopee 站点大盘、一二三级类目、站点类目与子类目数据、类目榜单、类目每日与长期趋势、类目价格分布，以及热搜词库、热搜词榜单、详情、趋势、热销商品和商品引流词。 |
+| `qinghu-shopee-brand-data` | Shopee-品牌数据 &#124; 青虎AI | `qhkit mcp` | 查询 Shopee 品牌库与品牌榜单、品牌详情、品牌站点 / 类目 / 价格分布、品牌每日与长期趋势、品牌热销商品与店铺。 |
+| `qinghu-shopee-product-data` | Shopee-商品与店铺数据 &#124; 青虎AI | `qhkit mcp` | 查询 Shopee 商品榜单、商品详情、商品每日与长期趋势，以及店铺库与店铺榜单、店铺详情、热销商品、类目 / 品牌 / 价格分布、店铺每日与长期趋势。 |
+| `qinghu-ozon-market-data` | Ozon-类目与关键词数据 &#124; 青虎AI | `qhkit mcp` | 查询 Ozon 一二三级类目、全站大盘趋势、行业热销榜、类目市场销售数据与行业趋势，以及热搜词榜单、关键词详情、关键词趋势和关键词关联商品。 |
+| `qinghu-ozon-product-data` | Ozon-商品店铺与品牌数据 &#124; 青虎AI | `qhkit mcp` | 查询 Ozon 热销产品榜与中国专区产品榜、商品详情、销售趋势、信息追踪与流量词，店铺热销榜、店铺详情、商品列表与趋势，以及品牌 Top 榜、品牌详情与品牌商品销售。 |
+| `qinghu-douyin-data` | 抖音-数据查询 &#124; 青虎AI | `qhkit mcp` | 一站查询抖音关键词搜视频、视频数据与播放量、视频评论，达人主页数据、主页视频与粉丝画像，话题详情与话题下视频、实时热搜榜，以及分享短链转换。 |
+| `qinghu-rednote-data` | 小红书-数据查询 &#124; 青虎AI | `qhkit mcp` | 一站查询小红书关键词搜笔记、笔记数据与评论，博主数据与主页笔记，以及实时热搜榜。 |
+| `qinghu-bilibili-data` | B站-数据查询 &#124; 青虎AI | `qhkit mcp` | 一站查询 B 站关键词搜视频、视频数据与评论，UP 主数据与投稿视频，以及实时热搜榜。 |
+| `qinghu-shipinhao-data` | 视频号-数据查询 &#124; 青虎AI | `qhkit mcp` | 一站查询微信视频号账号主页资料与认证信息、账号作品列表与账号内搜索、作品详情与评论、作品分享链接、合集与合集内视频、直播回放与直播间详情，以及视频号 ID 转 username。 |
+| `qinghu-hot-search` | 全网热榜 &#124; 青虎AI | `qhkit mcp` | 一次拉取百度热榜、微博热搜、抖音热搜、小红书热搜、B 站热搜的实时榜单，用于追热点、找选题和跨平台对比热度。 |
+| `qinghu-rednote-publish-code` | 小红书-种草码生成 &#124; 青虎AI | `qhkit mcp` | 把标题、正文、图片或视频生成小红书种草码，浏览器扫码一键跳转小红书并自动加载笔记内容。 |
+| `qinghu-ai-image-detect` | AI生成图片检测 &#124; 青虎AI | `qhkit mcp` | 检测图片是否由 AI 生成，返回 AI 生成置信度（0–1，越接近 1 越可能是 AI 图）。 |
+| `qinghu-ai-text-detect` | AI生成文本检测 &#124; 青虎AI | `qhkit mcp` | 检测文本的 AI / 人工占比，返回整体 AI 置信度、疑似 AI 占比、各类型占比和分段明细。 |
+
+</details>
+
+<details>
+<summary><b>青虎AI 数据工具单项（136 个，一个数据工具一个技能）</b></summary>
 
 | 技能 | 名称 | 依赖 | 说明 |
 |---|---|---|---|
@@ -355,7 +379,6 @@ npx skills add autoagc/linkpix-skills --list
 | `qinghu-rednote-hot-search` | 小红书-热搜榜 &#124; 青虎AI | `qhkit mcp` | 获取小红书实时热搜榜。 |
 | `qinghu-rednote-note-data` | 小红书-笔记数据 &#124; 青虎AI | `qhkit mcp` | 按笔记链接获取小红书笔记的标题、正文、图片、点赞收藏评论等数据。 |
 | `qinghu-rednote-note-search` | 小红书-关键词搜笔记 &#124; 青虎AI | `qhkit mcp` | 按关键词搜索小红书笔记，可选笔记类型、发布时间、排序方式。 |
-| `qinghu-rednote-publish-code` | 小红书-种草码生成 &#124; 青虎AI | `qhkit mcp` | 把标题、正文、图片或视频生成小红书种草码，浏览器扫码一键跳转小红书并自动加载笔记内容。 |
 | `qinghu-bilibili-comments` | B站-视频评论采集 &#124; 青虎AI | `qhkit mcp` | 按视频链接采集 B 站视频下的全部评论。 |
 | `qinghu-bilibili-creator-profile` | B站-UP主数据 &#124; 青虎AI | `qhkit mcp` | 按主页链接获取 B 站 UP 主的账号名、签名、关注数、粉丝数、获赞数、播放量。 |
 | `qinghu-bilibili-creator-videos` | B站-UP主投稿视频 &#124; 青虎AI | `qhkit mcp` | 按主页链接获取 UP 主的投稿视频列表，含播放、点赞、投币、收藏、转发、评论等。 |
@@ -374,8 +397,6 @@ npx skills add autoagc/linkpix-skills --list
 | `qinghu-shipinhao-share-link` | 视频号-生成作品分享链接 &#124; 青虎AI | `qhkit mcp` | 按作品 object_id 生成视频号作品分享短链。 |
 | `qinghu-shipinhao-video-data` | 视频号-作品详情 &#124; 青虎AI | `qhkit mcp` | 按 object_id、export_id 或分享短链查询视频号作品详情。 |
 | `qinghu-shipinhao-videos` | 视频号-账号作品列表 &#124; 青虎AI | `qhkit mcp` | 查询视频号账号发布的作品列表，支持游标翻页。 |
-| `qinghu-ai-image-detect` | AI生成图片检测 &#124; 青虎AI | `qhkit mcp` | 检测图片是否由 AI 生成，返回 AI 生成置信度（0–1，越接近 1 越可能是 AI 图）。 |
-| `qinghu-ai-text-detect` | AI生成文本检测 &#124; 青虎AI | `qhkit mcp` | 检测文本的 AI / 人工占比，返回整体 AI 置信度、疑似 AI 占比、各类型占比和分段明细。 |
 | `qinghu-baidu-hot-search` | 百度-热榜 &#124; 青虎AI | `qhkit mcp` | 获取百度实时热榜。 |
 | `qinghu-google-trends` | Google-关键词趋势 &#124; 青虎AI | `qhkit mcp` | 查询 Google Trends 中关键词在指定市场的搜索热度变化，判断是上升期、稳定期、衰退期还是周期性波动。 |
 | `qinghu-weibo-hot-search` | 微博-热搜榜 &#124; 青虎AI | `qhkit mcp` | 获取微博实时热搜榜。 |

@@ -1,0 +1,8 @@
+{
+  "ownerId": "iqinghu.com",
+  "slug": "qinghu-shopee-market-data",
+  "displayName": "Shopee-类目与热搜词数据 | 青虎AI",
+  "version": "0.1.0",
+  "desc": "查询 Shopee 站点大盘、一二三级类目、站点类目与子类目数据、类目榜单、类目每日与长期趋势、类目价格分布，以及热搜词库、热搜词榜单、详情、趋势、热销商品和商品引流词",
+  "publishedAt": 1795968000000
+}

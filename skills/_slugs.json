@@ -322,5 +322,17 @@
   "linkpix-gpt-image-2-6-scene-image",
   "linkpix-gpt-image-2-6-white-background",
   "linkpix-seedance-25-flash-sales",
-  "linkpix-seedance-25-flash-clone"
+  "linkpix-seedance-25-flash-clone",
+  "qinghu-amazon-data",
+  "qinghu-bilibili-data",
+  "qinghu-douyin-data",
+  "qinghu-hot-search",
+  "qinghu-ozon-market-data",
+  "qinghu-ozon-product-data",
+  "qinghu-rednote-data",
+  "qinghu-shipinhao-data",
+  "qinghu-shopee-brand-data",
+  "qinghu-shopee-market-data",
+  "qinghu-shopee-product-data",
+  "qinghu-tiktok-data"
 ]
