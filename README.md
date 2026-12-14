@@ -1,11 +1,11 @@
 # LinkPix Agent Skills
 
-电商 AI 素材生成与选品分析技能集 —— 由[青虎 AI](https://www.iqinghu.com) 出品，共 **336 个技能**。
+电商 AI 素材生成与选品分析技能集 —— 由[青虎 AI](https://www.iqinghu.com) 出品，共 **337 个技能**。
 
 覆盖商品主图 / 详情图 / 广告素材 / 带货短视频 / 爆款复刻 / 视频翻译 / POD 印花，
 以及 TikTok、Shopee、Ozon、Amazon、1688、抖音、小红书、B站、视频号等平台的选品、达人与社媒数据查询。
 
-> **English** — 336 Agent Skills for e-commerce content generation and product research
+> **English** — 337 Agent Skills for e-commerce content generation and product research
 > by LinkPix (青虎AI): product images, sales videos, viral video cloning, POD patterns,
 > and cross-border market analysis for TikTok, Shopee, Ozon, Amazon and 1688.
 > Install with `npx skills add autoagc/linkpix-skills`.
@@ -37,11 +37,11 @@ npx skills add autoagc/linkpix-skills --list
 
 ## 前置依赖
 
-按技能正文实际调用的工具统计（有 4 个技能同时需要两种，故合计大于 336）：
+按技能正文实际调用的工具统计（有 4 个技能同时需要两种，故合计大于 337）：
 
 | 依赖 | 技能数 | 准备方式 |
 |---|---|---|
-| `qhkit` CLI | 152 | `npm i -g @iqinghu/qhkit`，并配置青虎账号凭据 |
+| `qhkit` CLI | 153 | `npm i -g @iqinghu/qhkit`，并配置青虎账号凭据 |
 | 青虎 MCP | 29 | 在客户端接入青虎 MCP Server |
 | `qhkit mcp`（青虎数据工具） | 151 | 同 `qhkit` CLI（需 0.14.0+），无需另配 MCP Server |
 | ImageMagick / ffmpeg | 8 | 本地安装，纯本地处理不联网 |
@@ -116,7 +116,7 @@ npx skills add autoagc/linkpix-skills --list
 </details>
 
 <details>
-<summary><b>LinkPix 热门模型与平台（42 个）</b></summary>
+<summary><b>LinkPix 热门模型与平台（43 个）</b></summary>
 
 | 技能 | 名称 | 依赖 | 说明 |
 |---|---|---|---|
@@ -142,6 +142,7 @@ npx skills add autoagc/linkpix-skills --list
 | `linkpix-minimax-h3-clone` | MiniMax H3 爆款视频复刻 &#124; LinkPix | `qhkit` | 提取爆款话术音色情绪，批量素人种草与多语言复刻。 |
 | `linkpix-happyhorse-sales` | HappyHorse 1.1 电商带货视频 &#124; LinkPix | `qhkit` | Happy Horse 1.1 文/图/音视频可控的产品展示与种草片。 |
 | `linkpix-happyhorse-clone` | HappyHorse 1.1 爆款视频复刻 &#124; LinkPix | `qhkit` | 强运镜转场控制，复刻抖音 TikTok 投放向爆款。 |
+| `linkpix-happywan-video` | HappyWan 视频生成 &#124; LinkPix | `qhkit` | HappyWan（Wan 4.0）单次直出 4–45 秒多镜头音画一体视频，支持文生、图生与图+视频+音频多模态参考。 |
 | `linkpix-grok-sales` | Grok 电商带货视频 &#124; LinkPix | `qhkit` | 网感话题向商品介绍视频，适合小红书抖音 TikTok Reels。 |
 | `linkpix-grok-clone` | Grok 爆款视频复刻 &#124; LinkPix | `qhkit` | 挖爆款情绪爆点做老梗新拍，套用到自家商品。 |
 | `linkpix-taobao-tmall-image` | 淘宝天猫 商品图、主图套图、详情图、活动图生成 &#124; LinkPix | `qhkit` | 淘系白底图、主图套图、详情页、直通车与钻展活动图。 |
