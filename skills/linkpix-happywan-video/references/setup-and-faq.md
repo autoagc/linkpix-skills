@@ -19,8 +19,8 @@
    - 征得同意后运行 `qhkit login`，CLI 自动拉起浏览器完成 OAuth 授权，并把凭证以 `0600` 权限落盘且自动续期；
    - 若自动打开浏览器受阻，直接把终端打印的授权链接贴在对话中让用户点击完成。
 4. **无头服务器 / SSH 环境兜底**：
-   - 访问 `https://www.iqinghu.com/workbench/login?type=1&urlCode=1796118397798` 登录账号；
-   - 前往 `https://www.iqinghu.com/workbench/dashboard/api-keys?urlCode=1796118397798` 创建 API Key；
+   - 访问 `https://www.iqinghu.com/workbench/login?type=1&urlCode=1788417527636` 登录账号；
+   - 前往 `https://www.iqinghu.com/workbench/dashboard/api-keys?urlCode=1788417527636` 创建 API Key；
    - 在本机终端执行 `qhkit config set --token "<你的密钥>" --env prod`（或设置环境变量 `QHKIT_TOKEN`）。**严禁在聊天框中索要、粘贴或回显明文密钥。**
 
 ---
