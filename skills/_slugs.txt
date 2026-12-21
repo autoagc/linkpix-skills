@@ -335,3 +335,5 @@ qinghu-shopee-market-data
 qinghu-shopee-product-data
 qinghu-tiktok-data
 linkpix-happywan-video
+qinghu-graphic-replication
+qinghu-material-library

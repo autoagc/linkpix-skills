@@ -1,6 +1,6 @@
 ---
 name: qinghu-ai
-description: "调用青虎 AI（qinghu-ai / qhkit）全栈电商内容与数据能力：AI 生图（商品主图/套图/详情图/自定义生图，含智慧模型2.6 / GPT Image 2.6 与提示词润色）、批量生图（批量生图/改图/替换、主图复刻、姿势套图、批量译图）、AI 带货/广告视频（Seedance2.5、Wanx3.0、MiniMax H3、可灵、Vidu 等实时多模型，自带声音）、一键成片、换脸/角色替换、视频翻译、去水印/去字幕/画质超分、爆款复刻脚本、视频转图文、分镜脚本与分镜图、广告素材模板、POD 印花（提取/贴合/裂变）、AI 工作流（TVC 广告大片、爆款仿拍、模特换装、超清去 AI 感、达人/短视频数据引擎），以及青虎 MCP 电商数据工具（抖音/TikTok/亚马逊/Shopee/Ozon/小红书/B站/视频号选品、榜单、关键词、竞品、类目、评论、热搜与 1688 货源）。制作电商图文/视频素材、使用青虎AI/qhkit/青虎MCP或查询电商选品与社媒数据时触发。"
+description: "调用青虎 AI（qinghu-ai / qhkit）全栈电商内容与数据能力：AI 生图（商品主图/套图/详情图/自定义生图，含智慧模型2.6 / GPT Image 2.6 与提示词润色）、批量生图（批量生图/改图/替换、主图复刻、姿势套图、批量译图）、AI 带货/广告视频（Seedance2.5、Wanx3.0、MiniMax H3、可灵、Vidu 等实时多模型，自带声音）、一键成片、换脸/角色替换、视频翻译、去水印/去字幕/画质超分、爆款复刻脚本、视频转图文、分镜脚本与分镜图、广告素材模板、POD 印花（提取/贴合/裂变）、AI 工作流（TVC 广告大片、爆款仿拍、模特换装、超清去 AI 感、达人/短视频数据引擎）、爆款素材库（抖音/小红书/视频号爆款筛选、详情、收藏、视频/图文复刻草稿与深度复刻成片查询）、爆款图文复刻（草稿配置、精准报价、批量提交生成、局部重试与文案修改），以及青虎 MCP 电商数据工具（抖音/TikTok/亚马逊/Shopee/Ozon/小红书/B站/视频号选品、榜单、关键词、竞品、类目、评论、热搜与 1688 货源）。制作电商图文/视频素材、使用青虎AI/qhkit/青虎MCP、逛爆款素材库、做图文复刻或查询电商选品与社媒数据时触发。"
 user-invocable: true
 homepage: https://www.npmjs.com/package/@iqinghu/qhkit
 metadata: {"openclaw":{"emoji":"🎬","requires":{"bins":["qhkit"]},"install":[{"kind":"node","package":"@iqinghu/qhkit","bins":["qhkit"]}]}}
@@ -30,6 +30,8 @@ metadata: {"openclaw":{"emoji":"🎬","requires":{"bins":["qhkit"]},"install":[{
 | POD 印花提取 / 贴合 / 裂变 / 查底图库 | `pod` | 图片 |
 | 青虎「AI 应用」工作流（TVC 大片、爆款仿拍、模特换装、超清去 AI 感、数据引擎） | `workflow` | 视频/图片/数据表 |
 | 选品、榜单、达人、关键词、竞品、类目、评论、热搜、1688 货源；或「青虎 MCP」 | `mcp` | 数据（JSON/文件） |
+| 爆款素材库（按两级行业/平台查抖音/小红书/视频号爆款、看详情、收藏、建复刻草稿、查深度复刻成片） | 青虎 MCP：`browse_material_library` / `get_material_detail` / `manage_material_favorite` / `create_material_replication_draft` / `list_deep_replication_tasks` | 爆款素材 / 复刻草稿 / 成片 |
+| 爆款图文复刻（管草稿、抓原帖、配商品卖点、精准报价、提交/批量生成、失败图重试、改文案） | 青虎 MCP：`manage_graphic_replication` / `submit_graphic_replication` | 图文复刻成片与文案 |
 
 **能力边界**：上表之外的媒体需求（如音乐/MV、直播切片、长视频剪辑）不支持，明确告知用户到 https://www.iqinghu.com 确认，不要硬套命令。
 
@@ -131,3 +133,9 @@ qhkit mcp list     '{"platform":"shopee","category":"店铺"}'
 
 - 200+ 工具覆盖抖音/TikTok/亚马逊/Shopee/Ozon/小红书/B站/视频号/1688/淘京等，**直接在 CLI 调，不要找外部 MCP server，不要凭记忆编工具名**。
 - 付费工具首次调用前一次性列出全部工具名、用途与 `estimate` 基价征得用户同意；大结果返回 `large:true` + `file` 时基于文件分析，不凭预览推断全量；ERP 工具本技能不调用。
+
+### 爆款素材库与爆款图文复刻（青虎 MCP，详见 `references/workflow-and-mcp.md`）
+
+- **爆款素材库**（均免确认、不扣积分）：`browse_material_library`（`industries` / `items` / `favorites` / `counts`）→ `get_material_detail` → `manage_material_favorite`（`favorite` / `unfavorite`）→ `create_material_replication_draft`（`mode="video"|"graphic"`，`material_ids` 1~20 个，返回工作台入口 `workbench_url`）。视频素材仅呈现封面与原平台 `source_url`，不本地播放；查创意复刻/深度复刻成片走 `list_deep_replication_tasks`（`mixed` / `detail` / `delete`）；单条视频直拆脚本走 `replicate_hot_video`（无事前报价，须先经用户确认）。
+- **爆款图文复刻**：`manage_graphic_replication`（免费：`list_drafts` / `acquire_draft` / `update_draft` / `quote_draft` / `list_records` / `get_record` / `update_copy` / `delete_draft`）→ 必须先 `quote_draft` 精准报价并获用户明确同意 → `submit_graphic_replication`（扣积分：`submit` / `batch_submit` / `retry`，须传 `confirmed=true`）。
+- 以上两组能力通过当前环境已接入的**青虎 MCP Server** 直接调用；遇 `stage="scope"` 时告知 OAuth 暂未放行、可改用 API Key 连接，不重试。

@@ -55,3 +55,34 @@ qhkit mcp list     '{"platform":"shopee","category":"店铺"}'  # 兜底：按�
 - **结果处理**：小结果在 `data`；大结果返回 `large:true` + `file`（完整 JSON 路径）+ 预览——后续筛选、统计、导出均基于 `file`，**不逐行抄写、不凭预览推断全量**。记录多时整理成表格交付，回复结论先行，数字标明平台、站点与周期。
 - **ERP 边界**：角色为 `ERP` 的工具（妙手/晓风/蜂鸟及 ERP 授权）需专用技能，**本技能不调用**，引导用户使用对应 ERP 技能。
 - **失败处理**：转述 `message`；401 CLI 已自动重试过，先 `qhkit config show` 确认密钥再请用户检查。
+
+## 3. 爆款素材库与爆款图文复刻（青虎 MCP）
+
+以下两组能力由**青虎 MCP Server** 直接提供（对应独立技能 `qinghu-material-library` 与 `qinghu-graphic-replication`），在已接入青虎 MCP 的客户端中直接调用对应工具。
+
+### 3.1 爆款素材库（`browse_material_library` / `get_material_detail` / `manage_material_favorite` / `create_material_replication_draft` / `list_deep_replication_tasks`）
+
+1. **查两级行业与计数（免费）**：不确定行业名时先调 `browse_material_library(action="industries")`，不编造行业名；查全库与分类计数调 `action="counts"`（可选 `content_type="VIDEO"|"IMAGE"`）。
+2. **筛选列表（免费）**：`browse_material_library(action="items", ...)`，支持 `content_type`（`VIDEO`/`IMAGE`）、`platform`（`douyin`/`xiaohongshu`/`weixin`）、`industry_group`、`industry`、`keyword`（≤ 100 字）、`sort_by`（`like` 默认 / `published`）、`page`（默认 1）、`size`（1~50，默认 20）。
+3. **查详情（免费）**：`get_material_detail(material_id=<正整数>)` 返回正文、作者、多图/封面、点赞/评论/收藏/分享、`source_url` 与收藏状态。视频仅展示封面与 `source_url` 引导原平台观看；404 归类为 `stage="params"`，提示已下架并重新筛选。
+4. **收藏管理（免费）**：`manage_material_favorite(action="favorite"|"unfavorite", material_id=<正整数>)`；查收藏夹调 `browse_material_library(action="favorites", sort_by="like"|"recent_favorite", ...)`。
+5. **创建复刻草稿（免费）**：`create_material_replication_draft(mode="video"|"graphic", material_ids=[...])`（1~20 个正整数），返回草稿与 `workbench_url`（图文模式带 `?tab=graphic`）。
+6. **下游衔接**：
+   - 视频拆脚本：从详情取 `source_url`，说明「无事前精准报价，以实际扣费为准」并获确认后调 `replicate_hot_video`。
+   - 查创意复刻 / 深度复刻成片：`list_deep_replication_tasks(action="mixed"|"detail"|"delete", ...)`，`mixed` 支持 `record_type`（`ALL`/`CREATIVE`/`DEEP`）、`status`（`PROCESSING`/`SUCCESS`/`FAILED`）、`title`、`page_num`、`page_size`（1~100）；`detail` 返回主成片 `main_video` 与无字幕洁净版 `clean_video`。
+
+### 3.2 爆款图文复刻（`manage_graphic_replication` / `submit_graphic_replication`）
+
+1. **定位/准备草稿（免费）**：`manage_graphic_replication(action="list_drafts")` 查草稿；需抓原帖图文调 `action="acquire_draft"`；若只有素材库 ID 先走 `create_material_replication_draft(mode="graphic", material_ids=[...])`。
+2. **配置商品与规格（免费）**：`manage_graphic_replication(action="update_draft", draft_id=..., ...)`，支持 `scene`、`product`、`benefit`、`tone`、`product_photos`、`merchant_copy_title`、`merchant_copy_body`、`model_sku_id`、`model`、`resolution`（`1K`/`2K`/`4K`）、`ratio`（如 `3:4`）；废弃草稿经确认后调 `action="delete_draft"`。
+3. **精准报价与硬门禁**：调 `manage_graphic_replication(action="quote_draft", draft_id=...)` 获取实时报价，列清商品、规格、数量与预计积分并提示「提交后不可取消」，**必须等待用户明确确认**。
+4. **提交生成（扣积分）**：用户同意后调 `submit_graphic_replication`——单条 `action="submit"` + `draft_id` + `confirmed=true`（可选 `request_id`）；批量 `action="batch_submit"` + `draft_ids=[...]` + `confirmed=true`。立即返回 `record_id`。
+5. **查进度、局部重试与改文案**：
+   - 查进度/成片：`manage_graphic_replication(action="get_record", record_id=...)` 或 `action="list_records"`（`status`/`platform`/`days` 默认 7/`page`/`page_size` 1~50）。
+   - 重绘失败图（扣积分，需确认）：`submit_graphic_replication(action="retry", record_id=..., image_index=<1-based>, confirmed=true)`（省去 `image_index` 重试全部失败图）。
+   - 改文案（免费）：`manage_graphic_replication(action="update_copy", record_id=..., copy_title=..., copy_body=...)`。
+
+### 3.3 鉴权与错误兜底
+
+- `stage="scope"`：OAuth 授权范围未放行相关接口，如实告知可改用 API Key 连接或联系开通，不重复重试。
+- `stage="config"`：检查青虎 API Key 或重新授权登录。

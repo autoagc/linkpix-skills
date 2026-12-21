@@ -1,11 +1,11 @@
 # LinkPix Agent Skills
 
-电商 AI 素材生成与选品分析技能集 —— 由[青虎 AI](https://www.iqinghu.com) 出品，共 **337 个技能**。
+电商 AI 素材生成与选品分析技能集 —— 由[青虎 AI](https://www.iqinghu.com) 出品，共 **339 个技能**。
 
 覆盖商品主图 / 详情图 / 广告素材 / 带货短视频 / 爆款复刻 / 视频翻译 / POD 印花，
 以及 TikTok、Shopee、Ozon、Amazon、1688、抖音、小红书、B站、视频号等平台的选品、达人与社媒数据查询。
 
-> **English** — 337 Agent Skills for e-commerce content generation and product research
+> **English** — 339 Agent Skills for e-commerce content generation and product research
 > by LinkPix (青虎AI): product images, sales videos, viral video cloning, POD patterns,
 > and cross-border market analysis for TikTok, Shopee, Ozon, Amazon and 1688.
 > Install with `npx skills add autoagc/linkpix-skills`.
@@ -37,12 +37,12 @@ npx skills add autoagc/linkpix-skills --list
 
 ## 前置依赖
 
-按技能正文实际调用的工具统计（有 4 个技能同时需要两种，故合计大于 337）：
+按技能正文实际调用的工具统计（有 4 个技能同时需要两种，故合计大于 339）：
 
 | 依赖 | 技能数 | 准备方式 |
 |---|---|---|
 | `qhkit` CLI | 153 | `npm i -g @iqinghu/qhkit`，并配置青虎账号凭据 |
-| 青虎 MCP | 29 | 在客户端接入青虎 MCP Server |
+| 青虎 MCP | 31 | 在客户端接入青虎 MCP Server |
 | `qhkit mcp`（青虎数据工具） | 151 | 同 `qhkit` CLI（需 0.14.0+），无需另配 MCP Server |
 | ImageMagick / ffmpeg | 8 | 本地安装，纯本地处理不联网 |
 
@@ -186,7 +186,7 @@ npx skills add autoagc/linkpix-skills --list
 </details>
 
 <details>
-<summary><b>青虎 AI 电商运营（44 个）</b></summary>
+<summary><b>青虎 AI 电商运营（46 个）</b></summary>
 
 | 技能 | 名称 | 依赖 | 说明 |
 |---|---|---|---|
@@ -206,9 +206,11 @@ npx skills add autoagc/linkpix-skills --list
 | `qinghu-duo-viral-video` | 双人爆款视频模仿 &#124; 青虎AI | `qhkit` | 完成双人带货视频制作，精准同步人物动作神态，优化画面画质，适配童装直播带货各类创作场景。 |
 | `qinghu-ecom-sourcing` | AI电商选品上货 &#124; 青虎AI | `MCP` | 基于 AI 的智能选品与上货助手，覆盖 Amazon、TikTok Shop、Shopee、Ozon、1688 等多个电商平台，提供爆款挖掘、竞品分析、关键词选品、商品采集及智能上架等能力，帮助卖家提升运营效率。 |
 | `qinghu-fengniao-cloud-number` | 蜂鸟云号管理专家 &#124; 青虎AI | `MCP` | 电商专用手机云号，即开即用、号码统一管理、安全稳定长期有效。 |
+| `qinghu-graphic-replication` | AI爆款图文复刻 &#124; 青虎AI | `MCP` | 青虎AI 爆款图文复刻：支持从爆款素材库导入草稿、抓取原帖图文、配置商品与核心卖点、精准报价、单条或批量提交生成、失败配图局部重试与修改成片文案，一站式复刻抖音/小红书/视频号电商爆款图文。 |
 | `qinghu-image-deai-hd` | 图片高清写实去AI感 &#124; 青虎AI | `qhkit` | 极速出图，增强画面细节，去除图片AI油腻失真感，提升画面统一度，减少图像偏移，轻松打造写实高清图像 |
 | `qinghu-image-upscale-detail` | 超清修复强化细节质感 &#124; 青虎AI | `qhkit` | 采用分块放大算法对各类图片超清修复放大，完整留存原图原有细节不篡改，适配商品、人像、景物等全品类图像优化 |
 | `qinghu-image-watermark-remove` | 图片去水印 &#124; 青虎AI | `qhkit` | 极速版AI图片去水印工具，自动清除满屏和局部图片Logo、文字、图形水印，智能还原背景纹理，运行成功率100%，适配电商素材、自媒体配图处理 |
+| `qinghu-material-library` | 爆款素材库 &#124; 青虎AI | `MCP` | 青虎AI 爆款素材库：覆盖抖音、小红书、视频号电商爆款图文与带货视频，支持按两级行业、来源平台、内容类型与关键词筛选，查看作品详情与互动数据、管理账号收藏，并一键创建视频/图文复刻草稿或衔接爆款视频拆脚本。 |
 | `qinghu-model-outfit-restore` | 模特换装高一致性还原 &#124; 青虎AI | `qhkit` | 上传模特图与衣物图，一键完成精准换装。保持人物姿态、光影高度一致，细节还原到位，适配电商穿搭快速出图 |
 | `qinghu-model-photo-realistic` | 模特图去AI感超写实 &#124; 青虎AI | `qhkit` | 高定版模特图洗图工具，去除AI感、提亮肤色、修复细节，还原真实皮肤质感，高清超分，适配电商模特图优化需求 |
 | `qinghu-ozon-bluesea-hunter` | Ozon-蓝海赛道挖掘专家 &#124; 青虎AI | `MCP` | 卖家准备入局新品类或新开店铺时，避免盲目入局饱和红海，精准锁定增速最快的细分二级/三级类目。 |
