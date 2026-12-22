@@ -10,7 +10,7 @@ metadata: {"openclaw":{"emoji":"🎬","requires":{"bins":["qhkit"]},"install":[{
 
 青虎AI（`qhkit`）是青虎工作台的全栈电商内容与数据工作流入口，覆盖商品生图、批量修图、多模型 AI 带货视频、视频编辑与复刻、广告模板、POD 印花、AI 工作流应用及跨平台电商数据查询。生图与生视频模型按线上实时目录读取，支持 GPT Image 2.6（`智慧模型2.6`）、Seedream、Seedance、Wanx、MiniMax H3、可灵、HappyHorse、Vidu 等模型。
 
-> 详细细则按需查阅：`references/env-and-rules.md`（无 Node 安装、Windows 防乱码、超 10MB 压缩、报价与交付细则）、`references/media-commands.md`（生图/批量/视频/工具/广告/POD 完整参数与模型规则）、`references/workflow-and-mcp.md`（AI 工作流与青虎 MCP 详细用法）。
+> 详细细则按需查阅：`references/env-and-rules.md`（无 Node 安装、Windows 防乱码、超 10MB 压缩、报价与交付细则）、`references/media-commands.md`（生图/批量/视频/工具/广告/POD 完整参数与模型规则）、`references/workflow-and-mcp.md`（AI 工作流、电商数据工具与爆款素材库/图文复刻详细用法）。
 
 ## 0. 意图路由
 
@@ -30,8 +30,8 @@ metadata: {"openclaw":{"emoji":"🎬","requires":{"bins":["qhkit"]},"install":[{
 | POD 印花提取 / 贴合 / 裂变 / 查底图库 | `pod` | 图片 |
 | 青虎「AI 应用」工作流（TVC 大片、爆款仿拍、模特换装、超清去 AI 感、数据引擎） | `workflow` | 视频/图片/数据表 |
 | 选品、榜单、达人、关键词、竞品、类目、评论、热搜、1688 货源；或「青虎 MCP」 | `mcp` | 数据（JSON/文件） |
-| 爆款素材库（按两级行业/平台查抖音/小红书/视频号爆款、看详情、收藏、建复刻草稿、查深度复刻成片） | 青虎 MCP：`browse_material_library` / `get_material_detail` / `manage_material_favorite` / `create_material_replication_draft` / `list_deep_replication_tasks` | 爆款素材 / 复刻草稿 / 成片 |
-| 爆款图文复刻（管草稿、抓原帖、配商品卖点、精准报价、提交/批量生成、失败图重试、改文案） | 青虎 MCP：`manage_graphic_replication` / `submit_graphic_replication` | 图文复刻成片与文案 |
+| 爆款素材库（按两级行业/平台查抖音/小红书/视频号爆款、看详情、收藏、建复刻草稿、查深度复刻成片） | `material` | 爆款素材 / 复刻草稿 / 成片 |
+| 爆款图文复刻（管草稿、抓原帖、配商品卖点、精准报价、提交/批量生成、失败图重试、改文案） | `graphic` | 图文复刻成片与文案 |
 
 **能力边界**：上表之外的媒体需求（如音乐/MV、直播切片、长视频剪辑）不支持，明确告知用户到 https://www.iqinghu.com 确认，不要硬套命令。
 
@@ -51,10 +51,10 @@ qhkit <命令> <action> '<json>'
 qhkit <命令> <action> @params.json     # 含中文/多参数/Windows 环境优先用文件传参
 ```
 
-- **标准流程**：`options`（实时查候选/模型）→ `estimate`（同参数报价）→ **用户确认** → `generate`（提交）→ `status`（轮询）。`mcp` 走 `search/list` → `describe` → `estimate` → `call`。
+- **标准流程**：`options`（实时查候选/模型）→ `estimate`（同参数报价）→ **用户确认** → `generate`（提交）→ `status`（轮询）。`mcp` 走 `search/list` → `describe` → `estimate` → `call`；`graphic` 走 `list-drafts/update-draft` → `quote` → **用户确认** → `submit/batch-submit` → `get-record`。
 - **stdout 恒为一行 JSON**：失败返回 `{"ok":false,"stage":"...","message":"..."}` 且退出码 1，将 `message` 原样转告用户；stderr 的版本/缩略告警不是错误。Windows PowerShell 乱码或超 10MB 图片压缩见 `references/env-and-rules.md`。
 - **实时模型与逐字匹配**：`image`、`video`、`image-batch` 均无默认模型，`modelLabel` 必填且须与 `options` 返回逐字一致；**不要凭记忆报模型名或拿 `options` 快照价报价**。本地文件路径直接传入（CLI 自动上传；仅 `video-inspire` 的 `resourceUrl` 须 http(s) 链接）。
-- **⛔ 提交前必须报价并经用户确认（硬规则）**：所有扣积分提交（`generate`、`storyboard script`、付费 `mcp call`）前，必须先跑同参数 `estimate`（`workflow` 若只回 `creditsNotice` 则照转），把模型/模板、张数或**视频时长（秒）**、尺寸/画质、语言、参考图及预计积分一次列给用户，**获明确同意后再提交**。只读 action 可直接调用。
+- **⛔ 提交前必须报价并经用户确认（硬规则）**：所有扣积分提交（`generate`、`storyboard script`、付费 `mcp call`、`graphic submit`/`batch-submit`/`retry`）前，必须先跑同参数 `estimate` / `quote`（`workflow` 若只回 `creditsNotice` 则照转），把模型/模板、张数或**视频时长（秒）**、尺寸/画质、语言、参考图及预计积分一次列给用户，**获明确同意后再提交**。只读与免费 action（`material` 全量、`graphic` 草稿/查询/改文案）可直接调用。
 - **轮询规则**：`image`、`image-batch`、`pod`、`ad`（图片线）的 `generate` 自带轮询（最长约 14 分钟）。其余视频类、`ad`（视频线）、`workflow` 异步返回任务 ID，按 15–60 秒轮询 `status` 至 `stage:"done"`（视频/工作流最长 40 分钟；`video-inspire` 超 10 分钟 pending 判定超时直接重提）。
 - **同轮交付（硬规则）**：产物须与「生成完成」及实扣 `credits` 写在**同一轮回复**，严禁只甩裸 URL。青虎工作台 web 会话每个媒体单独一行输出 `<qinghu-artifact type="image" title="简短中文名" url="https://..." />`（视频 `type="video"`，不放代码块、不写 markdown 内联）；IM 环境按宿主附件发送；不确定环境默认用 artifact 标记行。
 
@@ -134,8 +134,16 @@ qhkit mcp list     '{"platform":"shopee","category":"店铺"}'
 - 200+ 工具覆盖抖音/TikTok/亚马逊/Shopee/Ozon/小红书/B站/视频号/1688/淘京等，**直接在 CLI 调，不要找外部 MCP server，不要凭记忆编工具名**。
 - 付费工具首次调用前一次性列出全部工具名、用途与 `estimate` 基价征得用户同意；大结果返回 `large:true` + `file` 时基于文件分析，不凭预览推断全量；ERP 工具本技能不调用。
 
-### 爆款素材库与爆款图文复刻（青虎 MCP，详见 `references/workflow-and-mcp.md`）
+### `material` / `graphic` — 爆款素材库与爆款图文复刻（需 qhkit 0.19.0+，详见 `references/workflow-and-mcp.md`）
 
-- **爆款素材库**（均免确认、不扣积分）：`browse_material_library`（`industries` / `items` / `favorites` / `counts`）→ `get_material_detail` → `manage_material_favorite`（`favorite` / `unfavorite`）→ `create_material_replication_draft`（`mode="video"|"graphic"`，`material_ids` 1~20 个，返回工作台入口 `workbench_url`）。视频素材仅呈现封面与原平台 `source_url`，不本地播放；查创意复刻/深度复刻成片走 `list_deep_replication_tasks`（`mixed` / `detail` / `delete`）；单条视频直拆脚本走 `replicate_hot_video`（无事前报价，须先经用户确认）。
-- **爆款图文复刻**：`manage_graphic_replication`（免费：`list_drafts` / `acquire_draft` / `update_draft` / `quote_draft` / `list_records` / `get_record` / `update_copy` / `delete_draft`）→ 必须先 `quote_draft` 精准报价并获用户明确同意 → `submit_graphic_replication`（扣积分：`submit` / `batch_submit` / `retry`，须传 `confirmed=true`）。
-- 以上两组能力通过当前环境已接入的**青虎 MCP Server** 直接调用；遇 `stage="scope"` 时告知 OAuth 暂未放行、可改用 API Key 连接，不重试。
+```bash
+qhkit material industries && qhkit material items '{"contentType":"VIDEO","platform":"douyin","page":1,"size":20}'
+qhkit material detail '{"materialId":101}' && qhkit material draft '{"mode":"graphic","materialIds":[101]}'
+qhkit material tasks '{"recordType":"ALL","pageNum":1,"pageSize":20}'      # 创意/深度复刻成片（task-detail/task-delete）
+qhkit graphic list-drafts && qhkit graphic acquire-draft '{"draftId":"<id>"}' && qhkit graphic update-draft @draft.json
+qhkit graphic quote '{"draftId":"<id>"}'                                   # 先报价确认，再 submit / batch-submit / retry
+qhkit graphic get-record '{"recordId":"<rid>"}'                            # 查成片；update-copy 免费改文案
+```
+
+- `material` 全量动作免费（`industries`/`counts`/`items`/`detail`/`favorites`/`favorite`/`unfavorite`/`draft`/`tasks`/`task-detail`/`task-delete`）；视频仅展示封面与 `source_url` 引导原平台观看；单条视频直拆脚本走 `qhkit video-inspire`（无事前报价，先确认再调）。
+- `graphic` 的 `update-draft` 支持本地商品图自动上传；扣积分动作（`submit`/`batch-submit`/`retry`）须先 `quote` 并获用户明确同意。遇 `stage:"scope"` 时告知 OAuth 暂未放行、可改用 API Key，不重试。

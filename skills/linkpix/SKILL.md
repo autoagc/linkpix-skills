@@ -1,6 +1,6 @@
 ---
 name: linkpix
-description: "调用青虎 AI 媒体能力：AI 生图（套图/电商详情图/自定义生图家族实时清单，含 GPT Image 2.6 / 智慧模型2.6 + 提示词润色）、批量生图玩法（批量生图/批量改图/批量替换/主图复刻/姿势套图/批量译图）、AI 生视频（模型清单实时读取线上目录，含 Seedance2.5、Seedance2.5 Flash、Seedance2.0、阿里wanx3.0、MiniMax H3、全能电商3.0、全能电商2.0、Happy Horse、可灵3.0 Omni、Viduq3-turbo 等多模型，时长按秒自选 4–30 秒，视频自带声音，支持多参考视频与参考音频）、一键成片、角色替换/模特换脸、视频翻译、去水印/去字幕/画质提升、复刻爆款视频出脚本、爆款视频转图文、分镜脚本与分镜图、广告素材模板批量出片（视频/图片）、POD 印花素材（印花提取/贴合/裂变 + 产品图库）、青虎工作台「AI 应用」的 AI 工作流（电影质感 TVC 广告大片、爆款视频模仿与仿拍、模特换装高一致性还原、超清修复与去 AI 感、图像去水印、短视频与达人数据引擎），均含任务状态查询；另含青虎电商数据工具（青虎 MCP：选品、商品/店铺/达人/视频榜单、关键词挖掘与反查、竞品、市场类目、品牌、评论、热搜榜、1688 货源，覆盖抖音、TikTok、亚马逊、Shopee、Ozon、小红书、B站、视频号），按需检索后调用。当用户要求生成/制作商品图、主图、详情图、营销图、广告视频、带货视频、口播视频，或要求批量出图、批量改图、把产品换进参考图、复刻别人的主图风格、生成服装模特多姿势套图、翻译图片上的文字，或要求翻译视频、去水印、去字幕、提升画质、换人物/换脸、复刻某条爆款视频、把视频转成图文笔记、写分镜脚本，或要求做电影质感 TVC 广告大片/品牌广告片、仿拍某条爆款视频、给模特换装、把图片超清修复/去 AI 感、跑短视频或达人数据引擎分析时，以及要求做选品、查商品/店铺/达人/视频榜单、关键词、竞品、类目、评论或热搜数据、找 1688 货源，或说要使用青虎 MCP 工具 / 青虎数据工具时必须触发。支持关键词：LinkPix、linkpix、qhkit、青虎、爆款素材、电商素材、量产素材、生图、AI绘图、商品图、主图、套图、详情图、批量生图、批量改图、批量替换、主图复刻、套图复刻、姿势套图、服装套图、批量译图、图片翻译、译图、白底图、提示词润色、广告素材、投放素材、POD素材、POD、印花、印花提取、印花贴合、印花裂变、生视频、AI视频、带货视频、广告片、一键成片、成片、换脸、换模特、数字人替换、视频翻译、翻译配音、去水印、去字幕、画质提升、超分、复刻爆款、对标视频、视频转图文、图文笔记、分镜、脚本、storyboard、AI应用、AI工作流、工作流、workflow、TVC、TVC广告、广告大片、品牌广告片、电影质感、爆款视频模仿、仿拍、模特换装、换装、超清修复、去AI感、图像去水印、数据引擎、短视频数据、达人数据、青虎MCP、MCP工具、青虎数据工具、电商数据、选品、榜单、商品榜、达人榜、关键词挖掘、关键词反查、竞品分析、类目数据、评论分析、热搜榜、1688货源、以图搜货。"
+description: "调用青虎 AI 媒体能力：AI 生图（套图/电商详情图/自定义生图家族实时清单，含 GPT Image 2.6 / 智慧模型2.6 + 提示词润色）、批量生图玩法（批量生图/批量改图/批量替换/主图复刻/姿势套图/批量译图）、AI 生视频（模型清单实时读取线上目录，含 Seedance2.5、Seedance2.5 Flash、Seedance2.0、阿里wanx3.0、MiniMax H3、全能电商3.0、全能电商2.0、Happy Horse、可灵3.0 Omni、Viduq3-turbo 等多模型，时长按秒自选 4–30 秒，视频自带声音，支持多参考视频与参考音频）、一键成片、角色替换/模特换脸、视频翻译、去水印/去字幕/画质提升、复刻爆款视频出脚本、爆款视频转图文、分镜脚本与分镜图、广告素材模板批量出片（视频/图片）、POD 印花素材（印花提取/贴合/裂变 + 产品图库）、爆款素材库（抖音/小红书/视频号爆款筛选、详情、收藏、视频/图文复刻草稿与深度复刻成片查询）、爆款图文复刻（草稿配置、精准报价、单条/批量提交生成、失败配图局部重试与修改成片文案）、青虎工作台「AI 应用」的 AI 工作流（电影质感 TVC 广告大片、爆款视频模仿与仿拍、模特换装高一致性还原、超清修复与去 AI 感、图像去水印、短视频与达人数据引擎），均含任务状态查询；另含青虎电商数据工具（青虎 MCP：选品、商品/店铺/达人/视频榜单、关键词挖掘与反查、竞品、市场类目、品牌、评论、热搜榜、1688 货源，覆盖抖音、TikTok、亚马逊、Shopee、Ozon、小红书、B站、视频号），按需检索后调用。当用户要求生成/制作商品图、主图、详情图、营销图、广告视频、带货视频、口播视频，或要求批量出图、批量改图、把产品换进参考图、复刻别人的主图风格、生成服装模特多姿势套图、翻译图片上的文字，或要求翻译视频、去水印、去字幕、提升画质、换人物/换脸、复刻某条爆款视频、把视频转成图文笔记、写分镜脚本、逛爆款素材库/收藏爆款/做爆款图文复刻/查深度复刻成片，或要求做电影质感 TVC 广告大片/品牌广告片、仿拍某条爆款视频、给模特换装、把图片超清修复/去 AI 感、跑短视频或达人数据引擎分析时，以及要求做选品、查商品/店铺/达人/视频榜单、关键词、竞品、类目、评论或热搜数据、找 1688 货源，或说要使用青虎 MCP 工具 / 青虎数据工具时必须触发。支持关键词：LinkPix、linkpix、qhkit、青虎、爆款素材、爆款素材库、图文复刻、爆款图文复刻、深度复刻、电商素材、量产素材、生图、AI绘图、商品图、主图、套图、详情图、批量生图、批量改图、批量替换、主图复刻、套图复刻、姿势套图、服装套图、批量译图、图片翻译、译图、白底图、提示词润色、广告素材、投放素材、POD素材、POD、印花、印花提取、印花贴合、印花裂变、生视频、AI视频、带货视频、广告片、一键成片、成片、换脸、换模特、数字人替换、视频翻译、翻译配音、去水印、去字幕、画质提升、超分、复刻爆款、对标视频、视频转图文、图文笔记、分镜、脚本、storyboard、AI应用、AI工作流、工作流、workflow、TVC、TVC广告、广告大片、品牌广告片、电影质感、爆款视频模仿、仿拍、模特换装、换装、超清修复、去AI感、图像去水印、数据引擎、短视频数据、达人数据、青虎MCP、MCP工具、青虎数据工具、电商数据、选品、榜单、商品榜、达人榜、关键词挖掘、关键词反查、竞品分析、类目数据、评论分析、热搜榜、1688货源、以图搜货。"
 user-invocable: true
 homepage: https://www.npmjs.com/package/@iqinghu/qhkit
 metadata: {"openclaw":{"emoji":"🎬","requires":{"bins":["qhkit"]},"install":[{"kind":"node","package":"@iqinghu/qhkit","bins":["qhkit"]}]}}
@@ -39,6 +39,8 @@ LinkPix 是青虎工作台的全栈电商内容生产能力：从商品图、主
 | 印花提取/贴合/裂变、POD 印花素材、查产品底图 | `pod` | 图片 |
 | 用青虎工作台的「AI 应用」（爆款视频模仿、TVC 广告大片、模特换装、超清修复、去水印、短视频/达人数据引擎） | `workflow` | 视频 / 图片 / 数据表 |
 | 选品、查商品/店铺/达人/视频榜单、关键词、竞品、类目、评论、热搜、找 1688 货源；或用户说"用青虎 MCP / 青虎数据工具" | `mcp` | 数据（JSON / 结果文件） |
+| 逛爆款素材库（按两级行业/平台筛抖音/小红书/视频号爆款、看详情、收藏、建视频/图文复刻草稿、查深度复刻成片） | `material` | 爆款素材 / 复刻草稿 / 成片 |
+| 爆款图文复刻（管草稿、抓原帖图文、配商品与卖点、精准报价、单条/批量提交生成、失败配图重试、改文案） | `graphic` | 图文复刻成片与文案 |
 
 模糊时优先问自己：产物是图还是视频？输入是文字、图，还是已有视频？按上表就能落到唯一命令。要的是**数据**（不是图或视频）就走 `mcp`。
 
@@ -381,9 +383,42 @@ qhkit mcp list     '{"platform":"shopee","category":"店铺"}'  # 兜底：全�
 - 角色为 `ERP` 的工具（妙手 / 晓风 / 蜂鸟及 ERP 授权）需要专用技能指导，**本技能不调用**；用户要上货、铺货或做 ERP 操作时，告诉用户需要使用对应的 ERP 技能。
 - 失败时转述 `message`；401 CLI 已自动重试过，先 `qhkit config show` 确认密钥再请用户检查。
 
+### material — 爆款素材库与复刻草稿 / 深度复刻任务（需 qhkit 0.19.0+，全部免费）
+
+```bash
+qhkit material industries                                                        # 查两级行业目录（不编造行业名）
+qhkit material counts      '{"contentType":"VIDEO"}'                             # 全库/收藏/一级行业计数（contentType 可省）
+qhkit material items       '{"contentType":"VIDEO","platform":"douyin","industryGroup":"服饰鞋包","industry":"女装","sortBy":"like","page":1,"size":20}'
+qhkit material detail      '{"materialId":101}'                                  # 完整正文/多图/封面/互动数/source_url
+qhkit material favorite    '{"materialId":101}'                                  # 收藏；取消收藏用 unfavorite；查收藏夹用 favorites
+qhkit material draft       '{"mode":"graphic","materialIds":[101,102]}'          # 建视频/图文复刻草稿（1~20 个 ID）并返回 workbench_url
+qhkit material tasks       '{"recordType":"ALL","status":"SUCCESS","pageNum":1,"pageSize":20}'
+qhkit material task-detail '{"taskId":"<task_id>"}'                              # 深度复刻主成片 main_video + 无字幕洁净版 clean_video
+qhkit material task-delete '{"taskId":"<task_id>"}'                              # 删除已完成/失败/待确认任务（建议先确认）
+```
+
+- 视频素材仅呈现封面 `cover_url` 与原平台 `source_url` 引导跳转观看，不承诺本地播放；单条视频直拆脚本衔接 `video-inspire`（无事前报价，须先经用户确认）。
+
+### graphic — 爆款图文复刻（需 qhkit 0.19.0+）
+
+```bash
+qhkit graphic list-drafts                                                        # 查草稿箱（免费）
+qhkit graphic acquire-draft '{"draftId":"<draft_id>"}'                           # 抓取原帖图文（免费）
+qhkit graphic update-draft  @draft.json                                          # 配商品/卖点/规格，本地商品图自动上传（免费）
+qhkit graphic quote         '{"draftId":"<draft_id>"}'                           # 精准报价（免费）→ 必须等用户确认！
+qhkit graphic submit        '{"draftId":"<draft_id>"}'                           # 单条提交（扣积分，返回 recordId）
+qhkit graphic batch-submit  '{"draftIds":["<id1>","<id2>"]}'                     # 批量提交（扣积分）
+qhkit graphic get-record    '{"recordId":"<record_id>"}'                         # 查进度与成品配图/文案（免费）
+qhkit graphic list-records  '{"days":"7","page":1,"pageSize":20}'                # 历史记录列表（免费）
+qhkit graphic retry         '{"recordId":"<record_id>","imageIndex":2}'          # 局部重绘失败图（扣积分，需确认；省 imageIndex 重试全部失败图）
+qhkit graphic update-copy   '{"recordId":"<record_id>","copyTitle":"...","copyBody":"..."}' # 改文案（免费）
+```
+
+- `submit` / `batch-submit` 前必须先走 `quote` 列清商品、规格、数量与预计积分并提示「提交后不可取消」，等待用户明确同意；`retry` 前同样须经用户确认。遇 `stage:"scope"` 提示 OAuth 暂未放行、可改用 API Key，不重试。
+
 ## 5. 与用户的交互节奏
 
-- **报价规则（硬性）**：凡是要把积分消耗数字报给用户（确认参数、答复"要花多少积分"），`image`/`video`/`ad`/`pod`/`workflow` 必须先跑 `estimate`（generate 同参数），报它返回的 `credits`；**不要引用本文选型表或 `options` 里的数字报价**——那是会漂移的快照/目录价，`estimate` 才是实扣值。`enough:false` 时提前告知余额不足。`estimate` 失败（`stage:"estimate"`）或该命令不支持 estimate（video-quick 等）时，如实说「以实际扣费为准」，不要编数字。`mcp estimate` 只给单次基价（`baseCredits`），按第 4 节 mcp 的口径报。
+- **报价规则（硬性）**：凡是要把积分消耗数字报给用户（确认参数、答复"要花多少积分"），`image`/`video`/`ad`/`pod`/`workflow` 必须先跑 `estimate`（generate 同参数），`graphic` 必须先跑 `quote`，报它返回的 `credits`；**不要引用本文选型表或 `options` 里的数字报价**——那是会漂移的快照/目录价，`estimate` / `quote` 才是实扣值。`enough:false` 时提前告知余额不足。`estimate` 失败（`stage:"estimate"`）或该命令不支持 estimate（video-quick 等）时，如实说「以实际扣费为准」，不要编数字。`mcp estimate` 只给单次基价（`baseCredits`），按第 4 节 mcp 的口径报。
   - **`workflow estimate` 有一种「成功但没报出价」的分支**：返回 `ok:true` / `stage:"estimate"`，但**没有 `credits`，只有 `creditsNotice`**（线上未返回预估积分，文案里给的是目录价）。这**不是失败**，别当报错处理，也别把缺失的 `credits` 读成 0 或自己补一个数——把 `creditsNotice` 的原话转告用户即可。
   - **`video estimate` 带本地参考视频时会先上传**（服务端按参考视频实际时长计价）；只想问价可以先给已有的 http(s) URL。
   - **`workflow estimate` 会真实上传本地素材**（image/ad/pod 的 estimate 都不上传）：工作流报价需要真实素材 URL，按视频秒数计费的应用尤其依赖它。素材大时报价会等上传，只想问价可以先给一个已有的 http(s) URL。
