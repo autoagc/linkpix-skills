@@ -2,7 +2,7 @@
   "ownerId": "iqinghu.com",
   "slug": "linkpix-vidu-q3-clone",
   "displayName": "Vidu Q3 爆款视频复刻 | LinkPix",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "desc": "用 Vidu Q3 分析和改写用户授权参考视频的镜头、节奏与商品卖点，提供镜头脚本和完整生成提示词，配置与授权齐备后生成成片。缺参考素材、密钥或模型时仍交付明确标注的原创方案，不虚构原片分析或成片。当用户要求 Vidu Q3 爆款视频复刻、对标或照着做商品视频时使用。",
   "publishedAt": 1788134400000
 }

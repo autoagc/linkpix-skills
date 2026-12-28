@@ -2,7 +2,7 @@
   "ownerId": "iqinghu.com",
   "slug": "linkpix-main-image-set",
   "displayName": "AI电商主图轮播图 | 主图套图 | 商品首图 | SKU图生成 | LinkPix",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "desc": "为真实商品规划并生成主图与轮播图套组。先交付逐张画面清单、文案和验收标准；工具可用且确认费用后再生成。无密钥或生成失败时仍交付可直接制作的套图方案，不虚构图片。",
   "publishedAt": 1786492800000
 }
