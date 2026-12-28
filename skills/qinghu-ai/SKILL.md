@@ -52,7 +52,7 @@ qhkit <命令> <action> @params.json     # 含中文/多参数/Windows 环境优
 ```
 
 - **标准流程**：`options`（实时查候选/模型）→ `estimate`（同参数报价）→ **用户确认** → `generate`（提交）→ `status`（轮询）。`mcp` 走 `search/list` → `describe` → `estimate` → `call`；`graphic` 走 `list-drafts/update-draft` → `quote` → **用户确认** → `submit/batch-submit` → `get-record`。
-- **stdout 恒为一行 JSON**：失败返回 `{"ok":false,"stage":"...","message":"..."}` 且退出码 1，将 `message` 原样转告用户；stderr 的版本/缩略告警不是错误。Windows PowerShell 乱码或超 10MB 图片压缩见 `references/env-and-rules.md`。
+- **stdout 恒为一行 JSON**：失败返回 `{"ok":false,"stage":"...","message":"..."}` 且退出码 1，将 `message` 原样转告用户；stderr 的版本/缩略告警不是错误。命中合规协议拦截（`stage:"compliance"` 或 `1012`/`1011`）时立即停止，严禁重试/当 401 重登/代签，原样输出含可点击签署链接的提示并保留参数，用户签署后回复「已签署/继续」沿用原参数续跑（`1012` 也可改用无人物图或纯文生视频）；细则及 Windows 乱码/超 10MB 压缩见 `references/env-and-rules.md`。
 - **实时模型与逐字匹配**：`image`、`video`、`image-batch` 均无默认模型，`modelLabel` 必填且须与 `options` 返回逐字一致；**不要凭记忆报模型名或拿 `options` 快照价报价**。本地文件路径直接传入（CLI 自动上传；仅 `video-inspire` 的 `resourceUrl` 须 http(s) 链接）。
 - **⛔ 提交前必须报价并经用户确认（硬规则）**：所有扣积分提交（`generate`、`storyboard script`、付费 `mcp call`、`graphic submit`/`batch-submit`/`retry`）前，必须先跑同参数 `estimate` / `quote`（`workflow` 若只回 `creditsNotice` 则照转），把模型/模板、张数或**视频时长（秒）**、尺寸/画质、语言、参考图及预计积分一次列给用户，**获明确同意后再提交**。只读与免费 action（`material` 全量、`graphic` 草稿/查询/改文案）可直接调用。
 - **轮询规则**：`image`、`image-batch`、`pod`、`ad`（图片线）的 `generate` 自带轮询（最长约 14 分钟）。其余视频类、`ad`（视频线）、`workflow` 异步返回任务 ID，按 15–60 秒轮询 `status` 至 `stage:"done"`（视频/工作流最长 40 分钟；`video-inspire` 超 10 分钟 pending 判定超时直接重提）。

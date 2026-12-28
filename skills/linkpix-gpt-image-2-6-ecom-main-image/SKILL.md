@@ -78,7 +78,7 @@ metadata: {"openclaw":{"emoji":"🧠","requires":{"bins":["qhkit"]},"install":[{
 4. **参数**：`prompt` 必填，最多 5000 字；`uploadedImages` 可填本地路径或 http(s) URL，CLI 会自动上传，单张超过 10MB 先压缩副本（长边 ≤ 2048px）；`imageCount` 取 1/2/4/6/8/10；`languageLabel` 默认简体中文。要 2K 时选名称带「2K」的 `sizePreset`，平台主图预设可另传 `"quality":"2K"`；名称带 1K 的尺寸再传 `quality:"2K"` 会报错。
 5. **报价与确认（硬规则）**：参数写入 UTF-8 的 `params.json`，运行 `qhkit image estimate '@params.json'`。把每条任务的参考图、尺寸、画质、语言、张数、提示词和预计积分（`credits`）一次性列给用户，**用户明确同意后**才运行 `qhkit image generate '@params.json'`。`enough:false` 时先说明余额不足。
 6. **生成与续查**：`generate` 会自动轮询，最长约 14 分钟，返回 `images`。超时或状态不明时用 `qhkit image status '{"batchTaskId":"<返回的 ID>"}'` 续查原任务，不重复提交。
-7. **出错**：失败时 stdout 为 `{"ok":false,"stage":...,"message":...}`，把 message 原样转告用户。`stage` 为 `version` 或提示"未知命令"时先升级 CLI，再重试一次；同一个错误不反复重试。
+7. **出错**：失败时 stdout 为 `{"ok":false,"stage":...,"message":...}`，把 message 原样转告用户。`stage` 为 `version` 或提示"未知命令"时先升级 CLI，再重试一次；同一个错误不反复重试。命中合规协议拦截（`stage:"compliance"` 或 `details.code` / `details.data.errorCode` / `details.failureCode` 为 `1012` / `1011`）时，立即停止提交或轮询，严禁自动重试、严禁当 401 引导重登、严禁代用户打开网页勾选协议；原样输出 `message` 中的提示与完整可点击签署链接（不放代码块、不篡改域名），告知参数已保留，用户同账号勾选确认后回复「已签署/继续」沿用原参数续跑（`1012` 也可更换不含人像的参考图或改用纯文生视频）；签完重提仍命中则提示核对网页登录账号与最终确认按钮，不再重试。
 
 Windows：PowerShell 5.1 会吞掉命令行 JSON 里的双引号，参数一律写进 UTF-8（无 BOM）文件，命令里写成带引号的 `'@params.json'`（不加引号时 PowerShell 会把 `@` 当作展开运算符而报错）。再加 `--out result.json`，用 `Get-Content -Raw -Encoding UTF8 result.json` 读结果，避免中文乱码。
 

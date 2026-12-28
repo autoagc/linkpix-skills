@@ -127,6 +127,7 @@ qhkit graphic update-copy '{"recordId":"<record_id>","copyTitle":"新标题","co
   - `stage="config"`：运行 `qhkit config show` 核对站点与密钥，按下方环境自举重新配置。
   - `stage="params"`：核对 `draftId`、`recordId`、`imageIndex`（从 1 开始）等参数。
   - `stage="submit"`（积分不足/内容审核未通过等）：如实转述报错，不重试轰炸。
+  - 合规协议拦截（`stage="compliance"` 或 `details.code` / `details.data.errorCode` / `details.failureCode` 为 `1012` / `1011`）：立即停止提交/轮询，严禁自动重试、严禁当 401 引导重登、严禁代用户签署；原样输出 `message` 中的提示与完整可点击签署链接（不放代码块、不修改域名），保留当前参数，引导用户用同账号勾选确认后回复「已签署/继续」续跑（`1012` 也可更换无人物图）。
   - **失败兜底**：未配置密钥、装不上 qhkit 或调用失败时不要空手结束：先说明原因并附密钥获取入口，再帮用户把复刻方案（推荐标题、卖点文案、配图分镜建议）和可直接运行的 `update.json` + `qhkit graphic` 命令整理好交付。
 
 ## 环境自举（缺什么装什么，不要因环境缺失放弃任务）

@@ -41,6 +41,7 @@
 |---|---|
 | `stage:"config"`（未登录/无密钥） | 不要阻断交付：先交付完整分镜脚本与 `@happywan.json` 模板（绝不编造视频 URL），再引导用户通过 `qhkit login` 一键授权或无头环境配置密钥。 |
 | `enough: false` 或 `stage:"insufficient_credits"` | **原样输出 CLI 返回的可点击充值链接**——优先附上 HappyWan 定向积分包直达页（`https://www.iqinghu.com/workbench/upgrade/targeted-point-package?urlCode=1796118397798`，最高加赠 233.3%、低至 ¥0.09/秒）与常规升级页（`https://www.iqinghu.com/workbench/upgrade?urlCode=1796118397798`），告知所需与剩余积分；用户充值后回复「已充值/继续」沿用原参数续跑。 |
+| 合规协议拦截（`stage:"compliance"` 或 `details.code` / `details.data.errorCode` 为 `1012` / `1011`） | 属于确定性合规拦截，**立即停止提交/轮询，严禁重试、严禁当 401 重新登录、严禁代用户打开勾选**；**原样输出** `message` 中的提示文案与完整可点击签署链接（不放代码块、不篡改域名），保留当前 `@happywan.json` 参数，引导用户用当前同账号勾选确认后回复「已签署/继续」沿用原参数续跑（`1012` 也可更换不含人像的参考图或改用纯文生视频）；签完重提仍命中则提示核对网页账号一致性及是否点击最终确认。 |
 | 报错找不到 `HappyWan` 或 `maintenance: true` | 先检查输出是否乱码，再跑 `qhkit video options '{"queryParams":["modelLabel","models"]}'` 核对实时目录；若维护中或暂未返回，列出最接近的 2–3 个在架视频模型及报价供用户选择，不要自造模型名硬提交。 |
 | 报错 `duration` 必填或超范围 | `HappyWan` 支持 `4–45` 秒整数按秒自选（默认 `15`），务必在参数中显式传入 `"duration": 15` 等整数值。 |
 | `uploadedVideo` / `uploadedAudio` 提交被拒 | 检查数量（视频 ≤10、音频 ≤10）、单文件体积（视频 ≤100MB、音频 ≤15MB）以及**多段累计总时长 ≤45 秒**；视频仅支持 `mp4/mov`，音频仅支持 `wav/mp3`。 |

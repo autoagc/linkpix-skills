@@ -78,6 +78,7 @@ qhkit video status   '{"videoTaskId":"<返回的任务ID>"}'
    - 用户询问优惠、每秒价格或批量降本时，**必须调用 `qhkit promo models '{"category":"video"}'` 或 `qhkit promo overview` 实时核验**，明确展示 HappyWan 当前限时 5 折（1.5 积分/秒）及叠加 HappyWan 定向积分包后的阶梯秒价（最低 **¥0.09/秒**）；常规报价保持克制，仅当 HappyWan 存在实时折扣/定向包时顺带提醒 1 句。
    - 凡 `estimate` 返回 `enough: false` 或返回 `stage:"insufficient_credits"`，**必须原样输出 CLI 返回的可点击充值链接**（优先展示 HappyWan 定向包 `https://www.iqinghu.com/workbench/upgrade/targeted-point-package?urlCode=1796118397798` 及常规升级页 `https://www.iqinghu.com/workbench/upgrade?urlCode=1796118397798`），告知所需与剩余积分，充值后回复「已充值/继续」即可沿用原参数续跑。
 5. **Windows 防乱码**：含中文、长分镜提示词或在 Windows PowerShell 下，一律将参数写入 UTF-8 文件走 `@happywan.json`，配合 `--out result.json` 读取纯 UTF-8 结果。
+6. **合规协议拦截（`1012` / `1011`）**：若提交或轮询返回 `stage:"compliance"` 或 `details.code` / `details.data.errorCode` 为 `1012`（人像参考图需签署《人像使用合规协议》）或 `1011`（用户协议），**立即停止、严禁自动重试、严禁当 401 重登、严禁代用户签署**；原样输出 `message` 里的可点击签署链接（不放代码块、不修改域名），保留当前参数，引导用户同账号勾选确认后回复「已签署/继续」沿用原参数续跑（命中 `1012` 也可更换无人物参考图或改为纯文生视频）；签完重提仍命中则提示核对登录账号与最终确认按钮，不再重试。
 
 ## 按需查阅参考资料
 
